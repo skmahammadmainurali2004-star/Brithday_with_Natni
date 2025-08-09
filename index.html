@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Happy Birthday!</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fd0707; /* keep same background */
+            overflow: hidden;
+        }
+
+        /* Snowflake style */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            user-select: none;
+            pointer-events: none;
+            animation-name: fall;
+            animation-timing-function: linear;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        /* Birthday card - static darker pink combo */
+        .birthday-card {
+            background: linear-gradient(135deg, #eb758bb1, #f94074, #ff0486dd);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            position: relative;
+            z-index: 2;
+            border: 3px solid rgba(255,255,255,0.4);
+        }
+
+        /* Animated gradient text */
+        h1, p {
+            background: linear-gradient(90deg, #ffe5ec, #ffd6e0, #fff0f3);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGradient 6s ease infinite;
+        }
+
+        @keyframes textGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            font-size: 2.7em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(255,255,255,0.3);
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+         .btn {
+        display: inline-block;
+        background: linear-gradient(90deg, #71e2f0, #7cb7e8);
+        color: rgb(255, 2, 2);
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(10, 184, 57, 0.5);
+        transition: 0.3s;
+    }
+    .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(255,75,110,0.6);
+    }
+    </style>
+</head>
+<body>
+    <div class="birthday-card">
+        <h1>Happy Birthday!</h1>
+        <p>Wishing you a day filled with joy, laughter, and all the happiness you deserve.</p>
+        <p>May your year ahead be even brighter!</p>
+        <p class="signature">With warm wishes,</p>
+        <p class="signature"><b><h3>[Mainur]</h3></b></p>
+         <a href="https://youtube.com/shorts/F34oCkB6xmo?si=AnK2OkDbZUoNoWVg" class="btn">Click Here 💖</a>
+    </div>
+
+    <script>
+        // Create snowfall effect
+        function createSnowflake() {
+            const snowflake = document.createElement("div");
+            snowflake.classList.add("snowflake");
+            snowflake.textContent = "❄";
+            snowflake.style.left = Math.random() * 100 + "vw";
+            snowflake.style.fontSize = Math.random() * 20 + 10 + "px";
+            snowflake.style.animationDuration = Math.random() * 5 + 5 + "s";
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 10000);
+        }
+
+        setInterval(createSnowflake, 150);
+    </script>
+</body>
+</html>
